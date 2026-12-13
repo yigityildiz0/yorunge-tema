@@ -1,8 +1,13 @@
-# Yörünge (eklenti)
+# Yörünge / Orbit (plugin)
 
-Claude masaüstü Code sekmesi için koyu tema. Tanıtım, kurulum ve komutlar için deponun [ana README](../../README.md) dosyasına bak.
+Dark theme for the Claude desktop Code tab. See the repository [README](../../README.md) ([Türkçe](../../README.tr.md)) for the overview, diagrams and commands.
 
-- `hooks/register.ts`: tema kurulumu, `/yorunge` komutu, başka tema eklentileriyle çakışma yönetimi
-- `hooks/sahne.ts`: arka plan sahnesi (saf SVG + SMIL)
-- `hooks/hareket.ts`: boş pencerede ve "hareketi azalt" açıkken hareketsiz kopya
+```
+claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema
+```
+
+- `hooks/register.ts`: theme setup, the `/yorunge` command, hand-over with other theme plugins
+- `hooks/sahne.ts`: backdrop scene (plain SVG + SMIL)
+- `hooks/hareket.ts`: still copy while idle or with reduced motion on
+- `hooks/dil.ts`: Turkish and English messages
 - `tests/`: `claude plugin test themes/yorunge`
