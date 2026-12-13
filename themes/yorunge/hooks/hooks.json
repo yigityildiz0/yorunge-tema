@@ -1,0 +1,4 @@
+{
+  "description": "Yörünge teması: renkleri ve arka planı kurar, sahneyi çizer",
+  "modules": ["./register.ts"]
+}

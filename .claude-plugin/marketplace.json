@@ -1,0 +1,17 @@
+{
+  "name": "yorunge",
+  "owner": { "name": "Yiğit" },
+  "metadata": {
+    "description": "Claude masaüstü Code sekmesi için Yörünge teması: güneş, halkalar, piksel yengeçler / Orbit theme for the Claude desktop Code tab"
+  },
+  "plugins": [
+    {
+      "name": "yorunge-tema",
+      "source": "./themes/yorunge",
+      "description": "Yörünge teması: ortada parlayan güneş, çevresinde halkalarda dönen piksel yengeçler ve yıldızlar. Koyu pencere için.",
+      "version": "0.3.0",
+      "license": "MIT",
+      "category": "theme"
+    }
+  ]
+}

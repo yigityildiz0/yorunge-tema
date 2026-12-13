@@ -1,0 +1,31 @@
+{
+  "name": "yorunge-tema",
+  "version": "0.3.0",
+  "description": "Claude masaüstü (Code sekmesi) için yörünge teması: ortada parlayan düzenli bir güneş, çevresinde üç halkada dönen piksel yengeçler ve yıldızlar. Koyu pencere için. Orbit theme for the Claude desktop Code tab: pixel crabs circling a sun.",
+  "author": {
+    "name": "Yiğit"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mod",
+    "theme",
+    "backdrop",
+    "yorunge",
+    "orbit",
+    "tema",
+    "pixel-art"
+  ],
+  "userConfig": {
+    "dil": {
+      "type": "string",
+      "title": "Dil",
+      "description": "Arayüz dili",
+      "default": "tr",
+      "options": [
+        "tr",
+        "en",
+        "otomatik"
+      ]
+    }
+  }
+}
