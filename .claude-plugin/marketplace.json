@@ -9,7 +9,7 @@
       "name": "yorunge-tema",
       "source": "./themes/yorunge",
       "description": "Yörünge teması: ortada parlayan güneş, çevresinde halkalarda dönen piksel yengeçler ve yıldızlar. Koyu pencere için.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT",
       "category": "theme"
     }

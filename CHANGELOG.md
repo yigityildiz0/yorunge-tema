@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (2026-12-22)
+
+- The download now carries `UPDATE.md`: tell your AI assistant "update" and it finds the repository, your version and the safe steps. Adds an `AGENTS.md` pointer, the `yorunge-tema-update` skill and the repository address in `plugin.json`. The theme itself is unchanged.
+
 ## 0.3.0 (2026-12-13)
 
 First public release.

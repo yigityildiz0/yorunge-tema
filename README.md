@@ -226,6 +226,8 @@ The redraw uses `$.ui.invalidate`; it never sets or clears a theme, so a theme y
 
 ## Updating
 
+Tell your AI assistant **“update”**: the copy you downloaded carries [UPDATE.md](UPDATE.md), which gives it the repository, your version and the safe steps.
+
 According to the [Claude Code docs](https://code.claude.com/docs/en/plugins/loading#which-marketplaces-and-plugins-auto-update), auto-update is on by default only for Anthropic's official marketplaces and those added from claude.ai, so for this one you update by hand:
 
 ```
@@ -583,6 +585,8 @@ flowchart LR
 Yeniden çizim `$.ui.invalidate` ile yapılır; tema hiç kurulmaz ya da temizlenmez. Bu yüzden kapattığın tema kendiliğinden geri gelmez.
 
 ## Güncelleme
+
+Yapay zekâ asistanına **“güncelle”** demek yeterli: indirilen klasördeki [UPDATE.md](UPDATE.md) ona depoyu, kurulu sürümü ve güvenli adımları söyler.
 
 [Claude Code belgelerine](https://code.claude.com/docs/en/plugins/loading#which-marketplaces-and-plugins-auto-update) göre otomatik güncelleme varsayılan olarak yalnız Anthropic'in resmî pazarlarında ve claude.ai'dan eklenen pazarlarda açıktır; bu pazarı elle güncellersin:
 
