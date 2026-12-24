@@ -4,6 +4,10 @@
 
 # Orbit (Yörünge)
 
+<p align="center">
+  <img src="assets/logo.svg" width="112" height="112" alt="Orbit (Yörünge) logo">
+</p>
+
 A dark, calmly moving backdrop for the Code tab of the Claude desktop app: a sun, three tilted rings and pixel-art crabs, behind frosted-glass panels.
 
 [![Latest release](https://img.shields.io/github/v/release/yigityildiz0/yorunge-tema?label=release)](https://github.com/yigityildiz0/yorunge-tema/releases/latest)
