@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "yorunge-tema",
+  "displayName": "Orbit (Yörünge)",
+  "version": "0.4.0",
+  "logo": "assets/logo.svg",
+  "license": "MIT",
+  "repository": "https://github.com/yigityildiz0/yorunge-tema",
+  "description": "Orbit theme for the Antigravity desktop app: dark and light colors, Home and Chat wallpapers. Antigravity masaüstü için Yörünge teması."
+}

@@ -1,9 +1,9 @@
 {
   "name": "yorunge-tema",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "homepage": "https://github.com/yigityildiz0/yorunge-tema",
   "repository": "https://github.com/yigityildiz0/yorunge-tema",
-  "description": "Claude masaüstü (Code sekmesi) için yörünge teması: ortada parlayan düzenli bir güneş, çevresinde üç halkada dönen piksel yengeçler ve yıldızlar. Koyu pencere için. Orbit theme for the Claude desktop Code tab: pixel crabs circling a sun.",
+  "description": "Claude masaüstü (Code sekmesi) için yörünge teması: ortada parlayan düzenli bir güneş, çevresinde üç halkada dönen piksel yengeçler ve yıldızlar. Koyu ve açık görünüm. Orbit theme for the Claude desktop Code tab: pixel crabs circling a sun.",
   "author": {
     "name": "yigityildiz0"
   },

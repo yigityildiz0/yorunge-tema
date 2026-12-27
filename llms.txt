@@ -1,0 +1,43 @@
+# Orbit (Yörünge)
+
+> Free cosmetic theme for the Code tab of the Claude desktop app: matching colors and an animated SVG backdrop in which pixel crabs circle a sun. Dark and light looks, three backdrop strengths. A separate theme plugin for the Antigravity desktop app is included. MIT license.
+
+Repository address and full guide: README.md. In the command below, `<owner>` is the GitHub account that hosts this file.
+
+## Install
+- Claude Code plugin `yorunge-tema`, marketplace `yorunge`:
+  `claude plugin install yorunge-tema --marketplace <owner>/yorunge-tema`
+- Add `--config dil=en` for English messages; the default is Turkish (`tr`). `otomatik` follows the system language.
+- After installing, the user quits and reopens Claude desktop, starts a new Code chat and sends `/yorunge`.
+- If `claude` is not on PATH, use the Claude Code binary the desktop app runs. Ask before installing anything else.
+- Antigravity 2.42+: copy `antigravity/yorunge-tema` into `~/.gemini/config/plugins/`, then Settings > Appearance > Preset > Yörünge.
+
+## Command
+`/yorunge [word]`. It changes only this theme and answers with one line.
+- (empty), on, aç: turn on and keep. session, oturum: this session only. off, kapat: turn off and keep.
+- dark/koyu (default), light/açık, auto/otomatik: look.
+- vivid/canlı, balanced/dengeli (default), calm/sakin: backdrop strength.
+- Any other word prints the usage and returns exit code 2.
+
+## Files
+- themes/yorunge/.claude-plugin/plugin.json: name, version, option `dil`
+- themes/yorunge/hooks/register.ts: entry point
+- themes/yorunge/hooks/cekirdek.ts: commands, saved choice, when the theme is set
+- themes/yorunge/hooks/yorunge.ts: theme definition, blur and opacity per strength
+- themes/yorunge/hooks/palet.ts, make-colors.js: colors and contrast check
+- themes/yorunge/hooks/sahne.ts: SVG scene; hareket.ts: idle and reduced motion; dil.ts: messages
+- themes/yorunge/themes/*.json: two terminal color themes, listed by `/theme`
+- themes/yorunge/tests/tema.test.ts: run with `claude plugin test themes/yorunge`
+- antigravity/yorunge-tema/: Antigravity theme plugin
+
+## Limits
+- One theme per session. It steps aside where the user chose a theme with Anthropic's `/custom-theme`, and for `rainy-window`.
+- The scene is drawn on the desktop and mobile surfaces, not in the terminal.
+- It rests after about 15 idle minutes and when reduced motion is on.
+- Tested with Claude Code 2.1.358 (mod test tool). Frame rate was not measured on real devices.
+- No network access. It stores only its own settings and the folders and sessions where `/custom-theme` was used.
+
+## More
+- [README](README.md): full guide in English and Turkish, with pictures
+- [UPDATE.md](UPDATE.md): how to update a copy
+- [CHANGELOG.md](CHANGELOG.md): changes, in Turkish

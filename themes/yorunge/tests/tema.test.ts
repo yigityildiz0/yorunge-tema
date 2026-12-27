@@ -67,25 +67,24 @@ test('kapat: kalıcı olarak kapatır ve temayı temizler', async ($, on) => {
   const veri = depo(on)
   const kayit: string[] = []
   dunya(on, kayit)
+  await baslat($)
   const sonuc = await $.command.run(invoke('yorunge', 'kapat'))
   expect(sonuc.text).toContain('kapandı')
-  expect(veri.get('off')).toBe(true)
-  expect(kayit).toEqual(['temizlendi'])
+  expect(veri.get('tema')).toBe('yok')
+  expect(kayit).toEqual(['tema:yorunge', 'temizlendi'])
 })
 
-test('aç: önce rainy-window ve Anthropic seçimi temizlenir, sonra Yörünge kurulur; kapalı bayrağı ve proje iddiası silinir', async ($, on) => {
+test('aç: Yörünge kurulur, kapalı bayrağı ve bu projenin iddiası silinir; başka eklentiye komut gönderilmez', async ($, on) => {
   const veri = depo(on, { off: true, iddia: ['p:/proje', 'p:/baska', 's:oturum-1'] })
-  const saat = mock.clock(on)
   const kayit: string[] = []
   dunya(on, kayit)
-  on('command.run', { command: 'rainy-window' }, (_, e) => { kayit.push('rainy-window ' + e.args); return {} })
-  on('command.run', { command: 'custom-theme' }, (_, e) => { kayit.push('custom-theme ' + e.args); return { text: 'ok' } })
-  await $.command.run(invoke('yorunge', 'aç'))
-  await saat.advance(1)
-  expect(kayit).toEqual(['rainy-window off', 'custom-theme off', 'tema:yorunge'])
+  on('command.run', (_, e) => { kayit.push(e.command + ' ' + e.args); return {} })
+  const sonuc = await $.command.run(invoke('yorunge', 'aç'))
+  expect(kayit).toEqual(['tema:yorunge'])
+  // Anthropic'in seçimi silinmez, kullanıcıya nasıl sileceği söylenir
+  expect(sonuc.text).toContain('/custom-theme off')
   expect(veri.has('off')).toBe(false)
-  // yalnız bu klasörün iddiası gider; başka klasör ve oturum iddiası kalır
-  expect(veri.get('iddia')).toEqual(['p:/baska', 's:oturum-1'])
+  expect(veri.get('iddia')).toEqual(['p:/baska'])
 })
 
 test('açılışta Yörünge kendi temasını kurar; kapalıysa kurmaz', async ($, on) => {
@@ -152,13 +151,13 @@ test('rainy-window açılınca Yörünge varsayılanlıktan çıkar, kapanınca 
   dunya(on, kayit)
   on('command.run', { command: 'rainy-window' }, () => ({ text: 'ok' }))
   await $.command.run(invoke('rainy-window', 'on'))
-  expect(veri.get('off')).toBe(true)
+  expect(veri.get('tema')).toBe('yok')
   await $.command.run(invoke('rainy-window', 'off'))
-  expect(veri.has('off')).toBe(false)
+  expect(veri.get('tema')).toBe('yorunge')
   expect(kayit).toEqual(['tema:yorunge'])
   // eklentinin kendi (komutla verilmiş) çağrısı Yörünge'nin durumunu değiştirmez
   await $.command.run(invoke('rainy-window', 'on', 'plugin'))
-  expect(veri.has('off')).toBe(false)
+  expect(veri.get('tema')).toBe('yorunge')
 })
 
 test('arka plan masaüstü ve mobilde geçerli SVG elemanı verir', async $ => {
@@ -193,7 +192,7 @@ test('sahne yalnız izinli SVG öğelerini kullanır, betik ve dış kaynak yok'
 test('canlı sahne animasyon bütçesini aşmaz, hareketsiz kopya hiç SMIL içermez', () => {
   const canli = sceneSvg()
   const sakin = sceneSvg(true)
-  // 6 yörünge nesnesi x 3 + 6 bacak + 1 göz kırpma + 6 yıldız kümesi + güneş (2 dönüş + 1 hale) = 34
+  // 6 yörünge nesnesi x 3 + 6 bacak + 1 göz kırpma + 6 yıldız kümesi + güneş (2 dönüş + 1 hale) + kayan yıldız 2 = 36
   expect(sayi(canli, /<animate/g)).toBeLessThanOrEqual(36)
   expect(sayi(canli, /<animateMotion/g)).toBe(6)
   expect(sayi(canli, /<circle[^>]*r="[\d.]+" fill="#F3E8D6"/g)).toBe(90)
@@ -312,4 +311,175 @@ test('kapatılmış tema boş pencere denetimiyle geri gelmez', { timeoutMs: 60_
   await $.turn.start({ text: 'x', turnId: 'k1' })
   await saat.advance(SAKIN_MS + 5 * KONTROL_MS)
   expect(sahneler.filter(s => s !== 'temizlendi')).toEqual(['tema:yorunge'])
+})
+
+// ——— Seçim, sohbet sessizliği, kenarlık ve renk sınamaları ———
+
+import { renkler } from '../hooks/palet'
+import { makeColors } from '../hooks/make-colors.js'
+
+const KOMUTLAR = ['yorunge'] as const
+const PALETLER = [renkler]
+
+/**
+ * Bellekte kayıt ve sahte uygulama. `cagrilan`: modun `$.command.run` ile kendi başına çalıştırdığı her komut.
+ * Motor böyle bir çağrıyı "kişi yazmış gibi" sohbete düşürür; bu yüzden liste HEP boş kalmalıdır.
+ */
+function ortam(on: On, ilk: Record<string, unknown> = {}) {
+  const veri = new Map<string, unknown>(Object.entries(ilk))
+  const olay: string[] = []
+  const temalar: ThemeSetArgs[] = []
+  const cagrilan: string[] = []
+  on('store.get', (_, e) => ({ value: veri.get(e.key) }))
+  on('store.set', (_, e) => { veri.set(e.key, e.value); return { value: undefined } })
+  on('store.delete', (_, e) => { veri.delete(e.key); return { value: undefined } })
+  on('session.cwd', () => ({ value: '/proje' }))
+  on('session.id', () => ({ value: 'oturum-1' }))
+  on('session.start', () => ({ cwd: '.' }))
+  on('command.register', (_, e) => ({ value: { command: e.name } }))
+  on('ui.toast', () => ({ value: undefined }))
+  on('theme.set', (_, e) => {
+    temalar.push(e)
+    olay.push(String(e.colors?.label))
+    return { value: { isDrawn: true, requestId: 't' + temalar.length } }
+  })
+  on('theme.clear', () => { olay.push('varsayılan'); return { value: { isDrawn: false, reason: 'test' } } })
+  on('command.run', (_, e) => { cagrilan.push(`/${e.command} ${e.args}`); return {} })
+  return { veri, olay, temalar, cagrilan }
+}
+const yaz = (command: string, args = ''): CommandRunInput => ({
+  command, args, origin: { kind: 'composer' }, presentation: { columns: 80, isFullscreen: false },
+})
+const acilis = { cwd: '.', surface: null, isInteractive: false }
+
+test('bir tema komutu sohbete başka komut düşürmez: mod hiçbir argümanda kendi başına komut çalıştırmaz', async ($, on) => {
+  const saat = mock.clock(on)
+  const { cagrilan } = ortam(on, { iddia: ['p:/proje', 'r:rainy-window'] })
+  await $.session.start(acilis)
+  for (const k of KOMUTLAR) {
+    for (const arg of ['', 'aç', 'oturum', 'açık', 'canlı', 'koyu', 'dengeli', 'kapat', 'saçma']) {
+      await $.command.run(yaz(k, arg))
+      await saat.advance(5_000)
+    }
+  }
+  expect(cagrilan).toEqual([])
+})
+
+test('komutsuz yazılan tema komutu açar, tek satır yanıt verir ve seçimi saklar', async ($, on) => {
+  const { veri, olay } = ortam(on, { tema: 'yok' })
+  for (const k of KOMUTLAR) {
+    const sonuc = await $.command.run(yaz(k))
+    expect(sonuc.exitCode ?? 0).toBe(0)
+    expect(sonuc.text).toContain('teması açık.')
+    expect((sonuc.text ?? '').split('\n')).toHaveLength(1)
+    expect(veri.get('tema')).toBe(k)
+  }
+  expect(olay).toHaveLength(KOMUTLAR.length)
+})
+
+test('kapat Claude\'un kendi görünümünü geri getirir; ikinci kez yazınca ekrana dokunmaz', async ($, on) => {
+  const { veri, olay } = ortam(on)
+  await $.session.start(acilis)
+  await $.command.run(yaz('yorunge', 'kapat'))
+  expect(olay).toEqual(['Yörünge', 'varsayılan'])
+  expect(veri.get('tema')).toBe('yok')
+  await $.command.run(yaz('yorunge', 'kapat'))
+  await $.session.start(acilis)
+  expect(olay).toEqual(['Yörünge', 'varsayılan'])
+})
+
+test('ekranda başka bir eklentinin teması varken kapat onu silmez, yalnız kendi seçimini kapatır', async ($, on) => {
+  mock.clock(on)
+  // Anthropic bu klasör için sahne seçmiş: bizimki açılışta kurulmaz, ekrandaki onundur
+  const { veri, olay } = ortam(on, { iddia: ['p:/proje'] })
+  await $.session.start(acilis)
+  const sonuc = await $.command.run(yaz('yorunge', 'kapat'))
+  expect(sonuc.text).toContain('dokunulmadı')
+  expect(veri.get('tema')).toBe('yok')
+  expect(olay).toEqual([])
+})
+
+test('0.3.x kaydı okunur: `off` bayrağı kapalı sayılır, /yorunge onu siler', async ($, on) => {
+  const { veri, olay } = ortam(on, { off: true })
+  await $.session.start(acilis)
+  expect(olay).toEqual([])
+  await $.command.run(yaz('yorunge'))
+  expect(veri.has('off')).toBe(false)
+  expect(olay).toEqual(['Yörünge'])
+})
+
+test('görünüm ve sahne kademesi saklanır, hemen uygulanır, sonraki oturumda sürer; ekranda değilken yalnız saklanır', async ($, on) => {
+  const { veri, temalar } = ortam(on)
+  const cam = () => {
+    const b = temalar.at(-1)?.backdrop
+    return b && 'glass' in b && b.glass ? (b.glass.opacity ?? 0) : 0
+  }
+  for (const k of KOMUTLAR) {
+    await $.command.run(yaz(k))
+    await $.command.run(yaz(k, 'açık'))
+    expect(temalar.at(-1)?.overrideColorScheme).toBe('light')
+    await $.command.run(yaz(k, 'koyu'))
+    expect(temalar.at(-1)?.overrideColorScheme).toBe('dark')
+    await $.command.run(yaz(k, 'otomatik'))
+    expect(temalar.at(-1)?.overrideColorScheme).toBe(undefined)
+    await $.command.run(yaz(k, 'canlı'))
+    const canli = cam()
+    await $.command.run(yaz(k, 'sakin'))
+    expect(cam()).toBeGreaterThan(canli)
+    const once = cam()
+    await $.session.start(acilis)
+    expect(cam()).toBe(once)
+    await $.command.run(yaz(k, 'kapat'))
+    const sayi = temalar.length
+    await $.command.run(yaz(k, 'canlı'))
+    expect(temalar).toHaveLength(sayi)
+    expect(veri.get('kademe:' + k)).toBe('canli')
+  }
+})
+
+const kanal = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
+const isik = (c: number[]) =>
+  c.map(x => x / 255).map(x => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((t, x, i) => t + x * ([0.2126, 0.7152, 0.0722][i] as number), 0)
+/** İnce kenarlığın zemine göre kontrastı: uygulama çizgiyi en koyu/açık griden %10 opaklıkla boyar. */
+function cizgi(girdi: Record<string, string>, koyu: boolean) {
+  const zemin = kanal(girdi[koyu ? 'gray-900' : 'gray-20'] as string)
+  const murekkep = kanal(girdi[koyu ? 'gray-0' : 'gray-900'] as string)
+  const [a, b] = [isik(zemin.map((x, i) => x + ((murekkep[i] as number) - x) * 0.1)), isik(zemin)].sort((x, y) => y - x) as [number, number]
+  return (a + 0.05) / (b + 0.05)
+}
+
+test('kenarlıklar Claude\'un varsayılanı kadar siliktir: yüksek kontrast kipi istenmez', () => {
+  const claude = makeColors({ label: 'Claude', roles: { accent: '#2a78d6' } }).theme.inputs as Record<'light' | 'dark', Record<string, string>>
+  for (const renkler of PALETLER) {
+    for (const g of ['koyu', 'acik', 'otomatik'] as const) expect(renkler(g).theme.contrast).toBe(undefined)
+    const girdi = renkler('otomatik').theme.inputs as Record<'light' | 'dark', Record<string, string>>
+    for (const kip of ['dark', 'light'] as const) {
+      expect(Math.abs(cizgi(girdi[kip], kip === 'dark') - cizgi(claude[kip], kip === 'dark'))).toBeLessThan(0.06)
+    }
+  }
+})
+
+test('metin, düğme, uyarı, diff ve seçim renkleri uygulamanın denetiminden sorunsuz geçer', () => {
+  for (const renkler of PALETLER) {
+    for (const g of ['koyu', 'acik', 'otomatik'] as const) {
+      // Yalnız çizgi, anahtar ve kaydırıcı satırları kalabilir: onlar bilerek varsayılan kadar silik.
+      expect(renkler(g).problems.filter(p => !/^(border|switch|slider)/.test(p))).toEqual([])
+    }
+  }
+})
+
+test('üç görünümün sahnesi aynı çizimdir; otomatik görünüm rengini uygulamanın açık/koyu ayarından alır', async $ => {
+  const [koyu, acik, oto] = (['koyu', 'acik', 'otomatik'] as const).map(g => sceneSvg(false, g)) as [string, string, string]
+  const iskelet = (s: string) => s.replace(/<style>.*?<\/style>/, '').replace(/ (?:fill|stroke|stop-color)="#[0-9A-F]{6}"| class="[^"]*"/gi, '')
+  expect(iskelet(acik)).toBe(iskelet(koyu))
+  expect(iskelet(oto)).toBe(iskelet(koyu))
+  expect(oto).toContain('prefers-color-scheme: dark')
+  expect(koyu + acik).not.toContain('<style')
+  for (const scene of ['yorunge', 'yorunge-acik', 'yorunge-otomatik']) {
+    const drawn = await $.ui.mount({
+      plugin: 'yorunge-tema', component: 'Backdrop', surface: 'desktop', viewport: { columns: 120, rows: 30 },
+      props: { plugin: 'yorunge-tema', scene, glass: false },
+    })
+    expect(JSON.stringify(await drawn.drawn())).toContain('<svg')
+  }
 })

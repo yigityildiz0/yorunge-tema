@@ -1,0 +1,57 @@
+{
+  "id": "yorunge-acik",
+  "label": "Yörünge",
+  "mode": "light",
+  "seeds": {
+    "background": "#f7efe3",
+    "foreground": "#2a1c14",
+    "primary": "#c65820",
+    "primaryForeground": "#000000",
+    "codeForeground": "#7e3300",
+    "sidebar": "#fbf5eb",
+    "card": "#fffbf4",
+    "homeGlow": "#c6582038",
+    "border": "#2a1c141a",
+    "cardBorder": "#2a1c141f",
+    "link": "#7e3300",
+    "success": "#3a643a",
+    "warning": "#724f1a",
+    "error": "#a32a13",
+    "sidebarStrong": "#fbf5eb",
+    "cardStrong": "#fffbf4",
+    "borderStrong": "#2a1c1424",
+    "cardBorderStrong": "#2a1c1429"
+  },
+  "syntax": {
+    "comment": "#5a493f",
+    "punctuation": "#433228",
+    "operator": "#433228",
+    "property": "#a32a13",
+    "tag": "#a32a13",
+    "deleted": "#a32a20",
+    "inserted": "#175c30",
+    "constant": "#6b3996",
+    "number": "#6b3996",
+    "regex": "#6b3996",
+    "string": "#3a643a",
+    "attrValue": "#3a643a",
+    "attrName": "#724f1a",
+    "variable": "#724f1a",
+    "builtin": "#724f1a",
+    "className": "#724f1a",
+    "keyword": "#7e3300",
+    "function": "#7e3300"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/yorunge-acik-canli.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/yorunge-acik-durgun.svg",
+      "rendering": "auto",
+      "opacity": 0.34
+    }
+  }
+}

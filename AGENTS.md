@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Orbit (Yörünge): https://github.com/yigityildiz0/yorunge-tema. What it is and how to install it: [README.md](README.md).
+Orbit (Yörünge): https://github.com/yigityildiz0/yorunge-tema. What it is and how to install it: [README.md](README.md). Short facts, commands, defaults, file map and limits: [llms.txt](llms.txt).
 
 ## Updating this copy
 

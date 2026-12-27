@@ -1,0 +1,57 @@
+{
+  "id": "yorunge-koyu",
+  "label": "Yörünge",
+  "mode": "dark",
+  "seeds": {
+    "background": "#14110f",
+    "foreground": "#f2e9dd",
+    "primary": "#c65820",
+    "primaryForeground": "#000000",
+    "codeForeground": "#edac95",
+    "sidebar": "#1b1714",
+    "card": "#211c18",
+    "homeGlow": "#c6582038",
+    "border": "#f2e9dd1a",
+    "cardBorder": "#f2e9dd1f",
+    "link": "#edac95",
+    "success": "#95c593",
+    "warning": "#d9a13c",
+    "error": "#f39286",
+    "sidebarStrong": "#1b1714",
+    "cardStrong": "#211c18",
+    "borderStrong": "#f2e9dd24",
+    "cardBorderStrong": "#f2e9dd29"
+  },
+  "syntax": {
+    "comment": "#bdb2a3",
+    "punctuation": "#d8cec0",
+    "operator": "#d8cec0",
+    "property": "#f39286",
+    "tag": "#f39286",
+    "deleted": "#ff8a80",
+    "inserted": "#6fd08c",
+    "constant": "#bb97d6",
+    "number": "#bb97d6",
+    "regex": "#bb97d6",
+    "string": "#95c593",
+    "attrValue": "#95c593",
+    "attrName": "#d9a13c",
+    "variable": "#d9a13c",
+    "builtin": "#d9a13c",
+    "className": "#d9a13c",
+    "keyword": "#edac95",
+    "function": "#edac95"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/yorunge-koyu-canli.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/yorunge-koyu-durgun.svg",
+      "rendering": "auto",
+      "opacity": 0.34
+    }
+  }
+}
