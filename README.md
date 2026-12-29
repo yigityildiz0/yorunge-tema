@@ -5,7 +5,7 @@
 # Orbit (Yörünge)
 
 <p align="center">
-  <img src="assets/logo.svg" width="96" height="96" alt="Orbit logo: an orange sun with a ring around it">
+  <img src="assets/kapak-en.png" alt="Orbit cover: A Claude Code theme with orbiting pixel crabs." width="100%">
 </p>
 
 **Orbit is a free theme for the Code tab of the Claude desktop app: behind your chat, pixel crabs slowly circle a sun.**
@@ -281,6 +281,10 @@ claude plugin validate --strict themes/yorunge
 <a id="turkce"></a>
 
 [English](#english) · **Türkçe**
+
+<p align="center">
+  <img src="assets/kapak-tr.png" alt="Yörünge kapağı: Claude Code için piksel yengeçli uzay teması." width="100%">
+</p>
 
 # Yörünge
 
